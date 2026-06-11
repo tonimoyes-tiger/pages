@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoFi Leaders Offsite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:     #e50072;
+      --pink-lt:  #ff4da6;
+      --pink-pale:#fff0f7;
+      --cream:    #FFF8F2;
+      --charcoal: #1A1612;
+      --mid:      #6B5E56;
+      --sand:     #F0E6DC;
+      --green:    #3DBD7D;
+      --yellow:   #FFD166;
+      --purple:   #9B8FE8;
+      --blue:     #4EAAD0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── TAB NAV ─── */
+    .tab-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .tab-btn {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--pink); background: var(--pink-pale); }
+    .tab-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+    /* ─── PANELS ─── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel:not(#panel-home) { padding-top: 64px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--pink);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      position: relative;
+      overflow: hidden;
+      padding-top: 58px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255,77,166,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(255,209,102,0.2) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: #ff4da6; top: -80px; right: 10%; animation-delay: 0s; }
+    .blob-2 { width: 200px; height: 200px; background: var(--yellow); bottom: 10%; left: 5%; animation-delay: 2s; }
+    .blob-3 { width: 140px; height: 140px; background: #fff; top: 40%; right: 3%; animation-delay: 4s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(15px, -20px) scale(1.06); }
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .wordmark span { opacity: 0.65; font-weight: 400; font-size: 0.95rem; margin-left: 10px; }
+
+    .nav-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: normal; color: var(--yellow); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 460px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 32px 48px;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .meta-item strong {
+      color: #fff;
+      font-size: 1.1rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: none;
+    }
+
+    .divider-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+
+    /* ─── VIBES ─── */
+    .vibes {
+      background: var(--sand);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .vibe-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--mid);
+    }
+    .vibe-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    /* ─── AGENDA ─── */
+    .agenda-section {
+      padding: 60px 24px 100px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 56px;
+      color: var(--charcoal);
+    }
+
+    .timeline { display: flex; flex-direction: column; }
+
+    .session {
+      display: grid;
+      grid-template-columns: 110px 40px 1fr;
+      align-items: start;
+      position: relative;
+      padding-bottom: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .session.visible { opacity: 1; transform: none; }
+
+    .time-col { padding-top: 18px; text-align: right; padding-right: 20px; }
+    .time-tag {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--mid);
+    }
+
+    .spine-col { display: flex; flex-direction: column; align-items: center; }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 21px;
+      border: 2px solid #fff;
+    }
+
+    .line { flex: 1; width: 2px; background: var(--sand); min-height: 20px; }
+    .session:last-child .line { display: none; }
+
+    .card {
+      margin: 8px 0 16px 16px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border: 1px solid var(--sand);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateX(4px) translateY(-2px);
+      box-shadow: 0 8px 32px rgba(229,0,114,0.08);
+    }
+
+    .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .card-emoji { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--charcoal);
+      line-height: 1.3;
+    }
+    .card-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.6; margin-top: 4px; }
+
+    .card-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fffbea;
+      border: 1px solid #f5e080;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.83rem;
+      color: #7a6200;
+      line-height: 1.5;
+    }
+    .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    .callout-pink {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--pink-pale);
+      border: 1px solid rgba(229,0,114,0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.83rem;
+      color: #8a0044;
+      line-height: 1.5;
+    }
+
+    /* session colours */
+    .s-leighton .dot { background: var(--yellow);   box-shadow: 0 0 0 2px #c8900a; }
+    .s-cowork   .dot { background: var(--pink);      box-shadow: 0 0 0 2px #a50053; }
+    .s-apoth    .dot { background: var(--green);     box-shadow: 0 0 0 2px #2a9960; }
+    .s-lunch    .dot { background: var(--blue);      box-shadow: 0 0 0 2px #2f85a8; }
+    .s-martyn   .dot { background: var(--purple);    box-shadow: 0 0 0 2px #7a6ec0; }
+    .s-ellayne  .dot { background: #FF8C42;          box-shadow: 0 0 0 2px #c45e10; }
+    .s-drinks   .dot { background: var(--charcoal);  box-shadow: 0 0 0 2px #0a0806; }
+
+    .s-leighton .card { border-left: 3px solid var(--yellow); }
+    .s-cowork   .card { border-left: 3px solid var(--pink); }
+    .s-apoth    .card { border-left: 3px solid var(--green); }
+    .s-lunch    .card { border-left: 3px solid var(--blue); }
+    .s-martyn   .card { border-left: 3px solid var(--purple); }
+    .s-ellayne  .card { border-left: 3px solid #FF8C42; }
+    .s-drinks   .card { border-left: 3px solid var(--charcoal); }
+
+    .badge-yellow  { background: #FFF3CC; color: #a07800; }
+    .badge-pink    { background: var(--pink-pale); color: var(--pink); }
+    .badge-green   { background: #D6F5E7; color: #1a7a4a; }
+    .badge-blue    { background: #DDF0F8; color: #1f6e8c; }
+    .badge-purple  { background: #EDEAFF; color: #5a4faa; }
+    .badge-orange  { background: #FFF0E6; color: #a04010; }
+    .badge-dark    { background: #E8E5E2; color: #3a3330; }
+
+    /* ─── QUESTIONS ─── */
+    .questions-section {
+      padding: 60px 24px 100px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .q-item {
+      display: flex;
+      gap: 20px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      border: 1px solid var(--sand);
+    }
+
+    .q-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .q-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .q-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.82rem;
+    }
+    .footer strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .footer .heart { color: var(--pink); }
+
+    /* ─── DETAIL BLOCKS inside agenda cards ─── */
+    .detail-block {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--sand);
+    }
+
+    .detail-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 12px;
+    }
+
+    /* homework session */
+    .s-homework .dot { background: var(--blue); box-shadow: 0 0 0 2px #2f85a8; }
+    .s-homework .card { border-left: 3px solid var(--blue); }
+
+    /* ─── SESSION INFO ─── */
+    .sessions-section {
+      padding: 60px 24px 100px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .si-block {
+      margin-bottom: 48px;
+    }
+
+    .si-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--sand);
+    }
+
+    .si-emoji {
+      font-size: 1.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .si-heading {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .si-heading small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.78rem;
+      color: var(--mid);
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+    }
+
+    .si-body {
+      font-size: 0.92rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .si-body p { margin-bottom: 12px; }
+    .si-body p:last-child { margin-bottom: 0; }
+
+    .si-body strong { color: var(--charcoal); font-weight: 600; }
+
+    /* Revenue grid */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .rev-item {
+      background: #fff;
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rev-label {
+      font-size: 0.8rem;
+      color: var(--mid);
+      line-height: 1.4;
+    }
+
+    .rev-amount {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--charcoal);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rev-total {
+      background: var(--charcoal);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .rev-total .rev-label { color: rgba(255,255,255,0.65); }
+    .rev-total .rev-amount { color: var(--yellow); font-size: 1rem; }
+
+    /* Homework list */
+    .hw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .hw-item {
+      background: #fff;
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .hw-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--sand);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .hw-text {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    .hw-text strong { color: var(--charcoal); }
+
+    .hw-text a {
+      color: var(--pink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hw-text a:hover { text-decoration: underline; }
+
+    .hw-sub {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hw-sub li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--mid);
+    }
+
+    .hw-sub li::before {
+      content: '→';
+      color: var(--pink);
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Feedback cards */
+    .feedback-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .fb-card {
+      background: #fff;
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .fb-card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .fb-card.went-well .fb-card-title { color: var(--green); }
+    .fb-card.improve .fb-card-title { color: #FF8C42; }
+
+    .fb-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fb-list li {
+      font-size: 0.83rem;
+      color: var(--mid);
+      line-height: 1.5;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .fb-list li::before {
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .went-well .fb-list li::before { content: '✓'; color: var(--green); font-weight: 700; }
+    .improve .fb-list li::before { content: '↑'; color: #FF8C42; font-weight: 700; }
+
+    .si-divider {
+      height: 1px;
+      background: var(--sand);
+      margin: 48px 0;
+    }
+
+    /* colour accents per session */
+    .si-block.leighton .si-header { border-color: var(--yellow); }
+    .si-block.cowork   .si-header { border-color: var(--pink); }
+    .si-block.apoth    .si-header { border-color: var(--green); }
+    .si-block.martyn   .si-header { border-color: var(--purple); }
+    .si-block.ellayne  .si-header { border-color: #FF8C42; }
+    .si-block.drinks   .si-header { border-color: var(--charcoal); }
+    .si-block.homework .si-header { border-color: var(--blue); }
+
+    @media (max-width: 600px) {
+      .rev-grid { grid-template-columns: 1fr; }
+      .feedback-cols { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav { padding: 20px; }
+      .hero-footer { gap: 20px; flex-wrap: wrap; }
+      .session { grid-template-columns: 85px 32px 1fr; }
+      .time-tag { font-size: 0.7rem; }
+      .agenda-section, .questions-section { padding: 40px 16px 80px; }
+      .vibes { padding: 24px 20px; gap: 20px; }
+      .tab-btn { font-size: 0.75rem; padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── TAB NAV ─── -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="home">Home</button>
+  <button class="tab-btn" data-tab="agenda">Agenda</button>
+</nav>
+
+<!-- ─── PANEL: HOME ─── -->
+<div class="panel active" id="panel-home">
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <nav class="nav">
+    <div class="wordmark">CoFi leaders</div>
+    <div class="nav-pill">Offsite 2026</div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="eyebrow">✦ Tuesday 16 June 2026 ✦</div>
+    <h1 class="hero-title">Here's<br />how we're<br /><em>shaping up</em></h1>
+    <p class="hero-sub">Leighton, AI, perfume, lunch, Martyn, Ellayne, and drinks. Feedback welcome.</p>
+  </div>
+
+  <div class="hero-footer">
+    <div class="meta-item">
+      <strong>Tuesday 16 June</strong>
+      <span>Date</span>
+    </div>
+    <div class="divider-dot"></div>
+    <div class="meta-item">
+      <strong>8:45am onwards</strong>
+      <span>Time</span>
+    </div>
+    <div class="divider-dot"></div>
+    <div class="meta-item">
+      <strong>Level 3</strong>
+      <span>Where</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ─── PANEL: AGENDA ─── -->
+<div class="panel" id="panel-agenda">
+
+<div class="vibes">
+  <div class="vibe-item"><div class="vibe-icon">📚</div> Homework</div>
+  <div class="vibe-item"><div class="vibe-icon">📈</div> Leighton</div>
+  <div class="vibe-item"><div class="vibe-icon">🌿</div> Apothecary</div>
+  <div class="vibe-item"><div class="vibe-icon">🤖</div> Co-Work</div>
+  <div class="vibe-item"><div class="vibe-icon">🍻</div> Offsite planning</div>
+  <div class="vibe-item"><div class="vibe-icon">💡</div> Martyn</div>
+  <div class="vibe-item"><div class="vibe-icon">🧠</div> Ellayne</div>
+  <div class="vibe-item"><div class="vibe-icon">🎉</div> Drinks</div>
+</div>
+
+<section class="agenda-section">
+  <p class="section-label">The plan</p>
+  <h2 class="section-title">Tuesday's agenda</h2>
+
+  <div class="timeline">
+
+    <!-- HOMEWORK -->
+    <div class="session s-homework">
+      <div class="time-col"><span class="time-tag">Before<br/>Tuesday</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">📚</span>
+          <div>
+            <div class="card-title">Homework — everyone</div>
+            <div class="card-desc">Come prepared. Four things to do before Tuesday.</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <div class="hw-list">
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">Read everything in this agenda and come prepared with great questions and ideas for each session.</div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">
+                Read <a href="https://every.to/guides/the-eight-levels-of-ai-adoption?source=post_button" target="_blank">The Eight Levels of AI Adoption →</a> and reflect:
+                <ul class="hw-sub">
+                  <li>What level are you at <strong>at work</strong>?</li>
+                  <li>What level are you at in the <strong>rest of your life</strong>?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">
+                Think about the biggest AI-supported opportunities you'd love to implement in your area:
+                <ul class="hw-sub">
+                  <li>Over the <strong>next three months</strong></li>
+                  <li>Over the <strong>next 12 months</strong></li>
+                </ul>
+                What is stopping you? Think deeply — resist defaulting to "not enough time."
+              </div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">Try to <strong>log on to Co-Work before Tuesday</strong> — Joseph is aiming to have access sorted by Monday afternoon. Think about everything you do each morning to stay across info and priorities. Where are all the places you look?</div>
+            </div>
+          </div>
+        </div>
+        <span class="card-badge badge-blue">Before Tuesday · Everyone</span>
+      </div>
+    </div>
+
+    <!-- LEIGHTON -->
+    <div class="session s-leighton">
+      <div class="time-col"><span class="time-tag">8:45<br/>9:30</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">📈</span>
+          <div>
+            <div class="card-title">Leighton — growing from $100m to $250m revenue</div>
+            <div class="card-desc">Sharesies aims to grow from $100m to $250m in annualised revenue over 18 months. In this session we'll explore why and how — and the challenge Leighton puts to our team.</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Back of the envelope: how we add $12.5m/month</div>
+          <div class="rev-grid">
+            <div class="rev-item"><span class="rev-label">Crypto growth (AU launch + NZ)</span><span class="rev-amount">$350k</span></div>
+            <div class="rev-item"><span class="rev-label">Listed registry (AU + NZ)</span><span class="rev-amount">$1.5m</span></div>
+            <div class="rev-item"><span class="rev-label">Bond markets launch NZ</span><span class="rev-amount">$250k</span></div>
+            <div class="rev-item"><span class="rev-label">HIN trading Australia</span><span class="rev-amount">$600k</span></div>
+            <div class="rev-item"><span class="rev-label">KiwiSaver &amp; managed funds growth</span><span class="rev-amount">$1.5m</span></div>
+            <div class="rev-item"><span class="rev-label">Superannuation partnership AU</span><span class="rev-amount">$300k</span></div>
+            <div class="rev-item"><span class="rev-label">Insurance commissions NZ &amp; AU</span><span class="rev-amount">$250k</span></div>
+            <div class="rev-item"><span class="rev-label">High net worth proposition NZ &amp; AU</span><span class="rev-amount">$1.0m</span></div>
+            <div class="rev-item"><span class="rev-label">Advisor platform introduction</span><span class="rev-amount">$1.0m</span></div>
+            <div class="rev-item"><span class="rev-label">Bank partnerships revenue AU &amp; NZ</span><span class="rev-amount">$1.0m</span></div>
+            <div class="rev-item"><span class="rev-label">Options trading launch AU &amp; NZ</span><span class="rev-amount">$1.0m</span></div>
+            <div class="rev-item"><span class="rev-label">Indian equity markets (FX + brokerage)</span><span class="rev-amount">$1.0m</span></div>
+            <div class="rev-item"><span class="rev-label">Other equity market launches</span><span class="rev-amount">$700k</span></div>
+            <div class="rev-item"><span class="rev-label">Onboarding platform sales</span><span class="rev-amount">$500k</span></div>
+            <div class="rev-item"><span class="rev-label">Cross-border payment revenue</span><span class="rev-amount">$300k</span></div>
+            <div class="rev-item"><span class="rev-label">Treasury, cash improvements &amp; scale</span><span class="rev-amount">$350k</span></div>
+            <div class="rev-item"><span class="rev-label">Lending</span><span class="rev-amount">$750k</span></div>
+            <div class="rev-item"><span class="rev-label">Securities lending</span><span class="rev-amount">$150k</span></div>
+          </div>
+          <div class="rev-total">
+            <span class="rev-label">Total additional monthly revenue target</span>
+            <span class="rev-amount">$12.5m / month</span>
+          </div>
+        </div>
+        <span class="card-badge badge-yellow">45 mins · Level 3</span>
+      </div>
+    </div>
+
+    <!-- APOTHECARY -->
+    <div class="session s-apoth">
+      <div class="time-col"><span class="time-tag">11:00<br/>11:15</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">🌿</span>
+          <div>
+            <div class="card-title">Head to Wellington Apothecary</div>
+            <div class="card-desc">Make your way to the workshop space — scent making session and lunch to follow, 11:15am–1:00pm.</div>
+          </div>
+        </div>
+        <span class="card-badge badge-green" style="margin-top:12px;">11:00 – 1:00pm · Wellington Apothecary</span>
+      </div>
+    </div>
+
+    <!-- CO-WORK -->
+    <div class="session s-cowork">
+      <div class="time-col"><span class="time-tag">1:00<br/>2:30</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">🤖</span>
+          <div>
+            <div class="card-title">Claude Co-Work with Joseph</div>
+            <div class="card-desc">Intro to Co-Work — bring something real. Consider all the things you do each morning to stay on top of info and priorities. Where are all the places you look? We'll see how to connect it all up.</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <div class="hw-list">
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">Try to log on and take a look before Tuesday — Joseph aiming to have access ready by Monday afternoon.</div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">Think about where you look each morning to stay across priorities and bring any Co-Work questions for Joseph.</div>
+            </div>
+          </div>
+        </div>
+        <span class="card-badge badge-pink">90 mins · with Joseph</span>
+      </div>
+    </div>
+
+    <!-- OFFSITE PLANNING -->
+    <div class="session s-drinks">
+      <div class="time-col"><span class="time-tag">2:30<br/>3:00</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">📅</span>
+          <div>
+            <div class="card-title">Plan the CoFi leaders offsite</div>
+            <div class="card-desc">Review feedback from March and agree the next one. Come with ideas for topics and activities. Starter idea: pottery making.</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Feedback from the March session</div>
+          <div class="feedback-cols">
+            <div class="fb-card went-well">
+              <div class="fb-card-title">✓ What went well</div>
+              <ul class="fb-list">
+                <li>Team bonding — non-work context helped people connect with those they don't usually spend time with</li>
+                <li>Croc Bikes Grand Prix — the laughs and "silly, frantic, chaotic" competition cut through any awkwardness</li>
+                <li>Lunch and chat as a low-pressure way to unlock conversations</li>
+                <li>Meeting the wider CoFi group and the MVP trophy</li>
+              </ul>
+            </div>
+            <div class="fb-card improve">
+              <div class="fb-card-title">↑ What could improve</div>
+              <ul class="fb-list">
+                <li>More time — a full day or extra hour or two was a common wish</li>
+                <li>More group discussion — people loved the learning/sharing chats</li>
+                <li>Catering — one respondent requested extra ham and cheese sandwiches</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout" style="margin-top:12px;">
+            <span class="callout-icon">💬</span>
+            <span>Overall satisfaction was high — multiple respondents said nothing could have been better. "N/A," "Nothing," "No notes from me!"</span>
+          </div>
+        </div>
+        <span class="card-badge badge-dark">30 mins · 2:30pm</span>
+      </div>
+    </div>
+
+    <!-- MARTYN -->
+    <div class="session s-martyn">
+      <div class="time-col"><span class="time-tag">TBC</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">💡</span>
+          <div>
+            <div class="card-title">Martyn — AI discussion</div>
+            <div class="card-desc">Mutual context sharing and discussion. We'll start by sharing our ideas and aspirations for AI in our areas, then open it up to Martyn.</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <div class="hw-list">
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">Share your AI ideas and aspirations for your area (your homework above feeds directly into this).</div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">Ask Martyn about the <strong>agentic API</strong> and other AI-driven opportunities he's thinking about at Sharesies right now.</div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">Open Q&amp;A.</div>
+            </div>
+          </div>
+        </div>
+        <span class="card-badge badge-purple">Time TBC · Martyn</span>
+      </div>
+    </div>
+
+    <!-- ELLAYNE -->
+    <div class="session s-ellayne">
+      <div class="time-col"><span class="time-tag">TBC</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">🧠</span>
+          <div>
+            <div class="card-title">Ellayne — coaching conversations</div>
+            <div class="card-desc">Sharesies continues to grow with more complexity — and our ambitions mean that won't stop. Our people will be challenged and outside of their comfort zone. They'll need to think differently to achieve outcomes at greater scale.</div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Topics to explore with Ellayne</div>
+          <div class="hw-list">
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">How can we successfully coach our people through this growth?</div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">What are great coaching questions to ask?</div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">What are strategies and tactics when people get stuck?</div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-check"></div>
+              <div class="hw-text">How can we as a team support each other to help the CoFi group evolve?</div>
+            </div>
+          </div>
+        </div>
+        <span class="card-badge badge-orange">Time TBC · Ellayne</span>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="session s-drinks">
+      <div class="time-col"><span class="time-tag">4:00<br/>5:00</span></div>
+      <div class="spine-col"><div class="dot"></div><div class="line"></div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-emoji">🍻</span>
+          <div>
+            <div class="card-title">Drinks — done by 5pm</div>
+            <div class="card-desc">Grab a drink, finish any offsite planning if needed, solve world problems.</div>
+          </div>
+        </div>
+        <span class="card-badge badge-dark">4:00pm · Done by 5pm</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>CoFi Leaders</strong>
+  See you Tuesday <span class="heart">♥</span>
+</footer>
+
+</div>
+
+
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const sessions = document.querySelectorAll('.session');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.15 });
+  sessions.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
